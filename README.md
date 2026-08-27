@@ -1,6 +1,6 @@
-<div align="center">
+Ôªø<div align="center">
 
-# ?? AI Interview Preparation Platform
+# ü§ñ AI Interview Preparation Platform
 
 ### _Your Smart Partner for Acing Every Interview_
 
@@ -18,7 +18,7 @@
 
 ---
 
-## ?? Table of Contents
+## üìã Table of Contents
 
 - [Overview](#-overview)
 - [Features](#-features)
@@ -33,53 +33,53 @@
 
 ---
 
-## ?? Overview
+## üìñ Overview
 
-The **AI Interview Preparation Platform** is a full-stack, AI-powered web application designed to help candidates prepare for technical and HR interviews with confidence. By leveraging state-of-the-art HuggingFace language models, the platform simulates real interview environments, provides personalized AI feedback, analyzes resumes, and tracks your learning progress ó all in one place.
+The **AI Interview Preparation Platform** is a full-stack, AI-powered web application designed to help candidates prepare for technical and HR interviews with confidence. By leveraging state-of-the-art HuggingFace language models, the platform simulates real interview environments, provides personalized AI feedback, analyzes resumes, and tracks your learning progress - all in one place.
 
 Whether you are preparing for a FAANG-level technical interview or a first-time HR round, this platform adapts to your level and helps you improve systematically.
 
-> ?? **Goal:** Democratize interview preparation by making AI-driven, personalized coaching accessible to everyone.
+> üéØ **Goal:** Democratize interview preparation by making AI-driven, personalized coaching accessible to everyone.
 
 ---
 
-## ? Features
+## ‚ú® Features
 
-### ?? AI-Generated Interview Questions
+### üß† AI-Generated Interview Questions
 - Dynamically generates relevant interview questions based on topic, difficulty, and job role using HuggingFace models.
 - Covers DSA, System Design, Behavioral, and HR categories.
 - Questions adapt to candidate skill level and past performance.
 
-### ??? Real-Time Voice / Text Interview Simulation
+### üéôÔ∏è Real-Time Voice / Text Interview Simulation
 - Simulates a real interview environment with timed questions.
 - Supports both text-based and voice-based answer submission.
 - Provides a realistic, pressure-tested practice experience.
 
-### ?? Resume Analysis & Tips
+### üìÑ Resume Analysis and Tips
 - Parses and analyzes uploaded resumes using AI.
 - Identifies strengths, gaps, and keyword mismatches.
 - Gives actionable suggestions to improve ATS compatibility and recruiter appeal.
 
-### ?? Topic-Wise Question Banks
+### üìö Topic-Wise Question Banks
 - Curated question banks categorized by topic:
   - **DSA** (Arrays, Trees, Graphs, DP, etc.)
   - **System Design** (HLD, LLD, Scalability)
-  - **HR & Behavioral** (STAR method, leadership, conflict resolution)
+  - **HR and Behavioral** (STAR method, leadership, conflict resolution)
   - **Core CS** (OS, DBMS, Networks, OOP)
 
-### ?? Progress Tracking & Analytics Dashboard
+### üìä Progress Tracking and Analytics Dashboard
 - Visual dashboard showing your preparation journey.
 - Track performance per topic, time spent, and accuracy trends.
 - Personalized weak area identification and recommendations.
 
-### ?? Mock Interview Scheduling
+### üìÖ Mock Interview Scheduling
 - Schedule full-length mock interviews at a preferred time.
 - Get reminded and receive a curated question set for the session.
 - Post-interview AI debrief with detailed scoring and feedback.
 
 ---
 
-## ??? Tech Stack
+## üõ†Ô∏è Tech Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -94,11 +94,11 @@ Whether you are preparing for a FAANG-level technical interview or a first-time 
 
 ---
 
-## ??? Software Design Principles
+## üèóÔ∏è Software Design Principles
 
 This project has been architected by rigorously applying core **Software Design Principles** to ensure maintainability, scalability, and code quality.
 
-### ??? Observer Pattern *(Primary Design Pattern Applied)*
+### üîç Observer Pattern *(Primary Design Pattern Applied)*
 
 The **Observer Pattern** is the central behavioral design pattern used throughout this platform. It establishes a **one-to-many dependency** between objects so that when one object (the **Subject**) changes state, all its registered **Observers** are notified and updated automatically.
 
@@ -108,23 +108,23 @@ The **Observer Pattern** is the central behavioral design pattern used throughou
 
 ```
 InterviewSession (Subject)
-    ¶
-    +-- notifies --? ProgressTracker (Observer)      ? updates user stats
-    +-- notifies --? ScoreCalculator (Observer)      ? computes session score
-    +-- notifies --? FeedbackEngine (Observer)       ? triggers AI feedback
-    +-- notifies --? NotificationService (Observer)  ? sends alerts/emails
+    |
+    +-- notifies --> ProgressTracker (Observer)      // updates user stats
+    +-- notifies --> ScoreCalculator (Observer)      // computes session score
+    +-- notifies --> FeedbackEngine (Observer)       // triggers AI feedback
+    +-- notifies --> NotificationService (Observer)  // sends alerts/emails
 ```
 
-When an interview session ends, all registered observers are automatically triggered ó progress is saved, scores are computed, AI feedback is generated, and the user is notified.
+When an interview session ends, all registered observers are automatically triggered - progress is saved, scores are computed, AI feedback is generated, and the user is notified.
 
 **2. Real-Time Dashboard Updates**
 
 ```
 UserProgressStore (Subject)
-    ¶
-    +-- notifies --? LineChartComponent (Observer)
-    +-- notifies --? TopicRadarChart (Observer)
-    +-- notifies --? WeakAreaHighlighter (Observer)
+    |
+    +-- notifies --> LineChartComponent (Observer)
+    +-- notifies --> TopicRadarChart (Observer)
+    +-- notifies --> WeakAreaHighlighter (Observer)
 ```
 
 React Context API follows the Observer Pattern: when the central progress store updates, all subscribed dashboard widgets re-render reactively.
@@ -133,13 +133,13 @@ React Context API follows the Observer Pattern: when the central progress store 
 
 ```
 HuggingFaceService (Subject)
-    ¶
-    +-- notifies --? QuestionDisplay (Observer)
-    +-- notifies --? LoadingStateManager (Observer)
-    +-- notifies --? ErrorHandler (Observer)
+    |
+    +-- notifies --> QuestionDisplay (Observer)
+    +-- notifies --> LoadingStateManager (Observer)
+    +-- notifies --> ErrorHandler (Observer)
 ```
 
-The AI service emits events when a response arrives, is loading, or errors out ó decoupling the AI layer from UI components.
+The AI service emits events when a response arrives, is loading, or errors out - decoupling the AI layer from UI components.
 
 #### Benefits Achieved:
 
@@ -171,11 +171,11 @@ session.on('session:completed', (result) => scoreCalculator.compute(result));
 session.on('session:completed', (result) => feedbackEngine.generate(result));
 session.on('session:completed', (result) => notificationService.send(result));
 
-// Trigger ó all observers are notified automatically
+// Trigger - all observers are notified automatically
 session.complete({ userId: 'abc123', topic: 'DSA', answers: [...] });
 ```
 
-#### Implementation Example (React Frontend ó Context as Observer):
+#### Implementation Example (React Frontend - Context as Observer):
 
 ```javascript
 // ProgressContext acts as the Subject
@@ -204,123 +204,124 @@ const LineChart = () => {
 
 ---
 
-### ?? Supporting Design Principles
+### üìê Supporting Design Principles
 
 | Principle | Applied As |
 |---|---|
 | **SRP** *(Single Responsibility)* | Each module handles one concern: `AuthController` only handles auth, `QuestionService` only handles questions |
 | **DRY** *(Don't Repeat Yourself)* | Shared utilities (`validators.js`, `apiResponse.js`) prevent code duplication |
-| **Separation of Concerns** | Routes ? Controllers ? Services ? Models ó clear layered responsibility |
+| **Separation of Concerns** | Routes ‚Üí Controllers ‚Üí Services ‚Üí Models - clear layered responsibility |
 | **Dependency Injection** | Services are injected into controllers rather than hard-coded instantiation |
 | **KISS** *(Keep It Simple)* | Each function does one thing well; no over-engineering |
 
 ---
 
-## ??? System Architecture
+## üèõÔ∏è System Architecture
 
 ```
 +-----------------------------------------------------------------+
-¶                        CLIENT (React SPA)                       ¶
-¶  +----------+  +------------+  +--------------+  +----------+  ¶
-¶  ¶  Auth UI ¶  ¶ Dashboard  ¶  ¶  Interview   ¶  ¶  Resume  ¶  ¶
-¶  ¶          ¶  ¶ Analytics  ¶  ¶  Simulator   ¶  ¶  Analyzer¶  ¶
-¶  +----------+  +------------+  +--------------+  +----------+  ¶
-¶       +------------------------------------------------+        ¶
-¶                     React Context API (Observer Pattern)         ¶
+|                        CLIENT (React SPA)                       |
+|  +----------+  +------------+  +--------------+  +----------+  |
+|  |  Auth UI |  | Dashboard  |  |  Interview   |  |  Resume  |  |
+|  |          |  | Analytics  |  |  Simulator   |  |  Analyzer|  |
+|  +----------+  +------------+  +--------------+  +----------+  |
+|       +------------------------------------------------+        |
+|                     React Context API (Observer Pattern)         |
 +-----------------------------------------------------------------+
-                               ¶ HTTPS REST API
-+------------------------------?----------------------------------+
-¶                     SERVER (Node.js + Express)                   ¶
-¶                                                                  ¶
-¶  +----------+  +------------+  +--------------+  +-----------+  ¶
-¶  ¶  Routes  ¶? ¶Controllers ¶? ¶   Services   ¶? ¶  Models   ¶  ¶
-¶  ¶          ¶  ¶  (Logic)   ¶  ¶ (Business)   ¶  ¶ (Mongoose)¶  ¶
-¶  +----------+  +------------+  +--------------+  +-----------+  ¶
-¶                                       ¶                 ¶        ¶
-¶                    +------------------+                 ¶        ¶
-¶                    ?                                    ?        ¶
-¶  +-------------------------+         +------------------------+  ¶
-¶  ¶  HuggingFace AI Service ¶         ¶   MongoDB Database      ¶  ¶
-¶  ¶  (Subject ó EventEmitter¶         ¶   (User, Question,      ¶  ¶
-¶  ¶   emits to Observers)   ¶         ¶    Session, Resume)     ¶  ¶
-¶  +-------------------------+         +------------------------+  ¶
+                               | HTTPS REST API
+                               v
++-----------------------------------------------------------------+
+|                     SERVER (Node.js + Express)                  |
+|                                                                  |
+|  +----------+  +------------+  +--------------+  +-----------+  |
+|  |  Routes  |->|Controllers |->|   Services   |->|  Models   |  |
+|  |          |  |  (Logic)   |  | (Business)   |  | (Mongoose)|  |
+|  +----------+  +------------+  +--------------+  +-----------+  |
+|                                       |                 |        |
+|                    +------------------+                 |        |
+|                    v                                    v        |
+|  +-------------------------+         +------------------------+  |
+|  |  HuggingFace AI Service |         |   MongoDB Database     |  |
+|  |  (Subject - EventEmitter|         |   (User, Question,     |  |
+|  |   emits to Observers)   |         |    Session, Resume)    |  |
+|  +-------------------------+         +------------------------+  |
 +-----------------------------------------------------------------+
 ```
 
 ---
 
-## ?? Project Structure
+## üìÅ Project Structure
 
 ```
 AI-Interview-Preparation-Platform/
-¶
+|
 +-- client/                          # React Frontend
-¶   +-- public/
-¶   ¶   +-- index.html
-¶   +-- src/
-¶       +-- components/              # Reusable UI components
-¶       ¶   +-- common/              # Button, Modal, Loader, etc.
-¶       ¶   +-- interview/           # Interview simulation components
-¶       ¶   +-- dashboard/           # Analytics & progress widgets
-¶       ¶   +-- resume/              # Resume upload & display
-¶       +-- pages/                   # Route-level page components
-¶       ¶   +-- HomePage.jsx
-¶       ¶   +-- DashboardPage.jsx
-¶       ¶   +-- InterviewPage.jsx
-¶       ¶   +-- QuestionBankPage.jsx
-¶       ¶   +-- ResumeAnalysisPage.jsx
-¶       ¶   +-- SchedulePage.jsx
-¶       +-- context/                 # React Context (Observer ó Client)
-¶       ¶   +-- AuthContext.jsx
-¶       ¶   +-- InterviewContext.jsx
-¶       ¶   +-- ProgressContext.jsx
-¶       +-- services/                # API service layer
-¶       ¶   +-- authService.js
-¶       ¶   +-- interviewService.js
-¶       ¶   +-- aiService.js
-¶       +-- utils/                   # Helper utilities
-¶       +-- styles/                  # Global CSS
-¶       +-- App.jsx
-¶
+|   +-- public/
+|   |   +-- index.html
+|   +-- src/
+|       +-- components/              # Reusable UI components
+|       |   +-- common/              # Button, Modal, Loader, etc.
+|       |   +-- interview/           # Interview simulation components
+|       |   +-- dashboard/           # Analytics and progress widgets
+|       |   +-- resume/              # Resume upload and display
+|       +-- pages/                   # Route-level page components
+|       |   +-- HomePage.jsx
+|       |   +-- DashboardPage.jsx
+|       |   +-- InterviewPage.jsx
+|       |   +-- QuestionBankPage.jsx
+|       |   +-- ResumeAnalysisPage.jsx
+|       |   +-- SchedulePage.jsx
+|       +-- context/                 # React Context (Observer - Client)
+|       |   +-- AuthContext.jsx
+|       |   +-- InterviewContext.jsx
+|       |   +-- ProgressContext.jsx
+|       +-- services/                # API service layer
+|       |   +-- authService.js
+|       |   +-- interviewService.js
+|       |   +-- aiService.js
+|       +-- utils/                   # Helper utilities
+|       +-- styles/                  # Global CSS
+|       +-- App.jsx
+|
 +-- server/                          # Node.js + Express Backend
-¶   +-- config/
-¶   ¶   +-- db.js                    # MongoDB connection
-¶   +-- controllers/                 # Request handlers (SRP applied)
-¶   ¶   +-- authController.js
-¶   ¶   +-- interviewController.js
-¶   ¶   +-- questionController.js
-¶   ¶   +-- resumeController.js
-¶   ¶   +-- progressController.js
-¶   +-- models/                      # Mongoose schemas
-¶   ¶   +-- User.js
-¶   ¶   +-- Question.js
-¶   ¶   +-- InterviewSession.js      # Subject in Observer Pattern
-¶   ¶   +-- Resume.js
-¶   +-- routes/                      # Express route definitions
-¶   ¶   +-- authRoutes.js
-¶   ¶   +-- interviewRoutes.js
-¶   ¶   +-- questionRoutes.js
-¶   ¶   +-- resumeRoutes.js
-¶   ¶   +-- progressRoutes.js
-¶   +-- services/                    # Business logic & AI services
-¶   ¶   +-- aiService.js             # HuggingFace integration (Subject)
-¶   ¶   +-- questionService.js
-¶   ¶   +-- resumeParser.js
-¶   +-- observers/                   # Observer Pattern implementations
-¶   ¶   +-- ProgressObserver.js      # Listens: updates user progress
-¶   ¶   +-- ScoreObserver.js         # Listens: computes session scores
-¶   ¶   +-- FeedbackObserver.js      # Listens: triggers AI feedback
-¶   ¶   +-- NotificationObserver.js  # Listens: sends notifications
-¶   +-- middleware/
-¶   ¶   +-- authMiddleware.js        # JWT verification
-¶   ¶   +-- errorHandler.js
-¶   ¶   +-- uploadMiddleware.js      # Multer file upload config
-¶   +-- utils/
-¶   ¶   +-- apiResponse.js           # Standardized API responses (DRY)
-¶   ¶   +-- validators.js
-¶   +-- .env.example
-¶   +-- server.js                    # Application entry point
-¶
+|   +-- config/
+|   |   +-- db.js                    # MongoDB connection
+|   +-- controllers/                 # Request handlers (SRP applied)
+|   |   +-- authController.js
+|   |   +-- interviewController.js
+|   |   +-- questionController.js
+|   |   +-- resumeController.js
+|   |   +-- progressController.js
+|   +-- models/                      # Mongoose schemas
+|   |   +-- User.js
+|   |   +-- Question.js
+|   |   +-- InterviewSession.js      # Subject in Observer Pattern
+|   |   +-- Resume.js
+|   +-- routes/                      # Express route definitions
+|   |   +-- authRoutes.js
+|   |   +-- interviewRoutes.js
+|   |   +-- questionRoutes.js
+|   |   +-- resumeRoutes.js
+|   |   +-- progressRoutes.js
+|   +-- services/                    # Business logic and AI services
+|   |   +-- aiService.js             # HuggingFace integration (Subject)
+|   |   +-- questionService.js
+|   |   +-- resumeParser.js
+|   +-- observers/                   # Observer Pattern implementations
+|   |   +-- ProgressObserver.js      # Listens: updates user progress
+|   |   +-- ScoreObserver.js         # Listens: computes session scores
+|   |   +-- FeedbackObserver.js      # Listens: triggers AI feedback
+|   |   +-- NotificationObserver.js  # Listens: sends notifications
+|   +-- middleware/
+|   |   +-- authMiddleware.js        # JWT verification
+|   |   +-- errorHandler.js
+|   |   +-- uploadMiddleware.js      # Multer file upload config
+|   +-- utils/
+|   |   +-- apiResponse.js           # Standardized API responses (DRY)
+|   |   +-- validators.js
+|   +-- .env.example
+|   +-- server.js                    # Application entry point
+|
 +-- .gitignore
 +-- README.md
 +-- LICENSE
@@ -328,16 +329,16 @@ AI-Interview-Preparation-Platform/
 
 ---
 
-## ?? Getting Started
+## üöÄ Getting Started
 
 ### Prerequisites
 
 Ensure you have the following installed:
 
-- **Node.js** `>= 18.x` ó [Download](https://nodejs.org/)
+- **Node.js** `>= 18.x` - [Download](https://nodejs.org/)
 - **npm** `>= 9.x`
 - **MongoDB** `>= 6.x` (local) or a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
-- A **HuggingFace** account and API key ó [Sign up](https://huggingface.co/)
+- A **HuggingFace** account and API key - [Sign up](https://huggingface.co/)
 
 ### Installation
 
@@ -361,7 +362,7 @@ npm install
 
 ### Environment Variables
 
-**Server ó create `server/.env`:**
+**Server - create `server/.env`:**
 
 ```env
 # Server
@@ -384,7 +385,7 @@ MAX_FILE_SIZE=5mb
 UPLOAD_DIR=uploads/
 ```
 
-**Client ó create `client/.env`:**
+**Client - create `client/.env`:**
 
 ```env
 REACT_APP_API_BASE_URL=http://localhost:5000/api
@@ -392,14 +393,14 @@ REACT_APP_API_BASE_URL=http://localhost:5000/api
 
 ### Running the Application
 
-**Terminal 1 ó Start the backend:**
+**Terminal 1 - Start the backend:**
 ```bash
 cd server
 npm run dev
 # Server runs at http://localhost:5000
 ```
 
-**Terminal 2 ó Start the frontend:**
+**Terminal 2 - Start the frontend:**
 ```bash
 cd client
 npm start
@@ -408,57 +409,57 @@ npm start
 
 ---
 
-## ?? API Documentation
+## üì° API Documentation
 
 ### Base URL: `http://localhost:5000/api`
 
-#### ?? Authentication
+#### üîê Authentication
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
-| POST | `/auth/register` | Register a new user | ? |
-| POST | `/auth/login` | Login and get JWT token | ? |
-| GET | `/auth/profile` | Get current user profile | ? |
-| PUT | `/auth/profile` | Update user profile | ? |
+| POST | `/auth/register` | Register a new user | No |
+| POST | `/auth/login` | Login and get JWT token | No |
+| GET | `/auth/profile` | Get current user profile | Yes |
+| PUT | `/auth/profile` | Update user profile | Yes |
 
-#### ?? Interview Sessions
-
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| POST | `/interview/start` | Start a new interview session | ? |
-| POST | `/interview/:id/submit` | Submit answer (triggers Observer chain) | ? |
-| GET | `/interview/:id` | Get session details and feedback | ? |
-| GET | `/interview/history` | Get all past sessions | ? |
-| POST | `/interview/schedule` | Schedule a mock interview | ? |
-
-#### ?? Question Bank
+#### üéØ Interview Sessions
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
-| GET | `/questions` | Get all questions (filterable) | ? |
-| GET | `/questions/:id` | Get a specific question | ? |
-| GET | `/questions/topics` | List all available topics | ? |
-| POST | `/questions/generate` | AI-generate custom questions | ? |
+| POST | `/interview/start` | Start a new interview session | Yes |
+| POST | `/interview/:id/submit` | Submit answer (triggers Observer chain) | Yes |
+| GET | `/interview/:id` | Get session details and feedback | Yes |
+| GET | `/interview/history` | Get all past sessions | Yes |
+| POST | `/interview/schedule` | Schedule a mock interview | Yes |
 
-#### ?? Resume Analysis
-
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| POST | `/resume/upload` | Upload and analyze resume (PDF) | ? |
-| GET | `/resume/analysis` | Get latest resume analysis | ? |
-| GET | `/resume/history` | Get all resume analyses | ? |
-
-#### ?? Progress and Analytics
+#### üìù Question Bank
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
-| GET | `/progress/dashboard` | Get full analytics dashboard data | ? |
-| GET | `/progress/topics` | Performance breakdown by topic | ? |
-| GET | `/progress/streak` | Get study streak information | ? |
+| GET | `/questions` | Get all questions (filterable) | Yes |
+| GET | `/questions/:id` | Get a specific question | Yes |
+| GET | `/questions/topics` | List all available topics | Yes |
+| POST | `/questions/generate` | AI-generate custom questions | Yes |
+
+#### üìÑ Resume Analysis
+
+| Method | Endpoint | Description | Auth Required |
+|---|---|---|---|
+| POST | `/resume/upload` | Upload and analyze resume (PDF) | Yes |
+| GET | `/resume/analysis` | Get latest resume analysis | Yes |
+| GET | `/resume/history` | Get all resume analyses | Yes |
+
+#### üìä Progress and Analytics
+
+| Method | Endpoint | Description | Auth Required |
+|---|---|---|---|
+| GET | `/progress/dashboard` | Get full analytics dashboard data | Yes |
+| GET | `/progress/topics` | Performance breakdown by topic | Yes |
+| GET | `/progress/streak` | Get study streak information | Yes |
 
 ---
 
-## ?? Contributing
+## ü§ù Contributing
 
 Contributions are welcome! To get started:
 
@@ -479,16 +480,16 @@ Contributions are welcome! To get started:
 
 ---
 
-## ?? License
+## üìú License
 
-This project is licensed under the **MIT License** ó see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
 
-### ?? Star this repository if it helped you!
+### ‚≠ê Star this repository if it helped you!
 
-Made with ?? to help every developer ace their dream interview.
+Made with ‚ù§Ô∏è to help every developer ace their dream interview.
 
 </div>
