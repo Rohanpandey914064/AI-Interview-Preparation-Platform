@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-# 🤖 AI Interview Preparation Platform
+# AI Interview Preparation Platform
 
 ### _Your Smart Partner for Acing Every Interview_
 
@@ -18,68 +18,68 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Software Design Principles](#-software-design-principles)
-- [System Architecture](#-system-architecture)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [API Documentation](#-api-documentation)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Software Design Principles](#software-design-principles)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [API Documentation](#api-documentation)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## 📖 Overview
+## Overview
 
-The **AI Interview Preparation Platform** is a full-stack, AI-powered web application designed to help candidates prepare for technical and HR interviews with confidence. By leveraging state-of-the-art HuggingFace language models, the platform simulates real interview environments, provides personalized AI feedback, analyzes resumes, and tracks your learning progress - all in one place.
+The **AI Interview Preparation Platform** is a full-stack, AI-powered web application designed to help candidates prepare for technical and HR interviews with confidence. By leveraging state-of-the-art HuggingFace language models, the platform simulates real interview environments, provides personalized AI feedback, analyzes resumes, and tracks your learning progress — all in one place.
 
 Whether you are preparing for a FAANG-level technical interview or a first-time HR round, this platform adapts to your level and helps you improve systematically.
 
-> 🎯 **Goal:** Democratize interview preparation by making AI-driven, personalized coaching accessible to everyone.
+> **Goal:** Democratize interview preparation by making AI-driven, personalized coaching accessible to everyone.
 
 ---
 
-## ✨ Features
+## Features
 
-### 🧠 AI-Generated Interview Questions
+### AI-Generated Interview Questions
 - Dynamically generates relevant interview questions based on topic, difficulty, and job role using HuggingFace models.
 - Covers DSA, System Design, Behavioral, and HR categories.
 - Questions adapt to candidate skill level and past performance.
 
-### 🎙️ Real-Time Voice / Text Interview Simulation
+### Real-Time Voice / Text Interview Simulation
 - Simulates a real interview environment with timed questions.
 - Supports both text-based and voice-based answer submission.
 - Provides a realistic, pressure-tested practice experience.
 
-### 📄 Resume Analysis and Tips
+### Resume Analysis and Tips
 - Parses and analyzes uploaded resumes using AI.
 - Identifies strengths, gaps, and keyword mismatches.
 - Gives actionable suggestions to improve ATS compatibility and recruiter appeal.
 
-### 📚 Topic-Wise Question Banks
+### Topic-Wise Question Banks
 - Curated question banks categorized by topic:
   - **DSA** (Arrays, Trees, Graphs, DP, etc.)
   - **System Design** (HLD, LLD, Scalability)
   - **HR and Behavioral** (STAR method, leadership, conflict resolution)
   - **Core CS** (OS, DBMS, Networks, OOP)
 
-### 📊 Progress Tracking and Analytics Dashboard
+### Progress Tracking and Analytics Dashboard
 - Visual dashboard showing your preparation journey.
 - Track performance per topic, time spent, and accuracy trends.
 - Personalized weak area identification and recommendations.
 
-### 📅 Mock Interview Scheduling
+### Mock Interview Scheduling
 - Schedule full-length mock interviews at a preferred time.
 - Get reminded and receive a curated question set for the session.
 - Post-interview AI debrief with detailed scoring and feedback.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -94,11 +94,11 @@ Whether you are preparing for a FAANG-level technical interview or a first-time 
 
 ---
 
-## 🏗️ Software Design Principles
+## Software Design Principles
 
 This project has been architected by rigorously applying core **Software Design Principles** to ensure maintainability, scalability, and code quality.
 
-### 🔍 Observer Pattern *(Primary Design Pattern Applied)*
+### Observer Pattern *(Primary Design Pattern Applied)*
 
 The **Observer Pattern** is the central behavioral design pattern used throughout this platform. It establishes a **one-to-many dependency** between objects so that when one object (the **Subject**) changes state, all its registered **Observers** are notified and updated automatically.
 
@@ -115,7 +115,7 @@ InterviewSession (Subject)
     +-- notifies --> NotificationService (Observer)  // sends alerts/emails
 ```
 
-When an interview session ends, all registered observers are automatically triggered - progress is saved, scores are computed, AI feedback is generated, and the user is notified.
+When an interview session ends, all registered observers are automatically triggered — progress is saved, scores are computed, AI feedback is generated, and the user is notified.
 
 **2. Real-Time Dashboard Updates**
 
@@ -139,7 +139,7 @@ HuggingFaceService (Subject)
     +-- notifies --> ErrorHandler (Observer)
 ```
 
-The AI service emits events when a response arrives, is loading, or errors out - decoupling the AI layer from UI components.
+The AI service emits events when a response arrives, is loading, or errors out — decoupling the AI layer from UI components.
 
 #### Benefits Achieved:
 
@@ -204,19 +204,19 @@ const LineChart = () => {
 
 ---
 
-### 📐 Supporting Design Principles
+### Supporting Design Principles
 
 | Principle | Applied As |
 |---|---|
 | **SRP** *(Single Responsibility)* | Each module handles one concern: `AuthController` only handles auth, `QuestionService` only handles questions |
 | **DRY** *(Don't Repeat Yourself)* | Shared utilities (`validators.js`, `apiResponse.js`) prevent code duplication |
-| **Separation of Concerns** | Routes → Controllers → Services → Models - clear layered responsibility |
+| **Separation of Concerns** | Routes → Controllers → Services → Models — clear layered responsibility |
 | **Dependency Injection** | Services are injected into controllers rather than hard-coded instantiation |
 | **KISS** *(Keep It Simple)* | Each function does one thing well; no over-engineering |
 
 ---
 
-## 🏛️ System Architecture
+## System Architecture
 
 ```
 +-----------------------------------------------------------------+
@@ -250,7 +250,7 @@ const LineChart = () => {
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 AI-Interview-Preparation-Platform/
@@ -329,16 +329,16 @@ AI-Interview-Preparation-Platform/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 Ensure you have the following installed:
 
-- **Node.js** `>= 18.x` - [Download](https://nodejs.org/)
+- **Node.js** `>= 18.x` — [Download](https://nodejs.org/)
 - **npm** `>= 9.x`
 - **MongoDB** `>= 6.x` (local) or a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
-- A **HuggingFace** account and API key - [Sign up](https://huggingface.co/)
+- A **HuggingFace** account and API key — [Sign up](https://huggingface.co/)
 
 ### Installation
 
@@ -362,7 +362,7 @@ npm install
 
 ### Environment Variables
 
-**Server - create `server/.env`:**
+**Server — create `server/.env`:**
 
 ```env
 # Server
@@ -385,7 +385,7 @@ MAX_FILE_SIZE=5mb
 UPLOAD_DIR=uploads/
 ```
 
-**Client - create `client/.env`:**
+**Client — create `client/.env`:**
 
 ```env
 REACT_APP_API_BASE_URL=http://localhost:5000/api
@@ -393,14 +393,14 @@ REACT_APP_API_BASE_URL=http://localhost:5000/api
 
 ### Running the Application
 
-**Terminal 1 - Start the backend:**
+**Terminal 1 — Start the backend:**
 ```bash
 cd server
 npm run dev
 # Server runs at http://localhost:5000
 ```
 
-**Terminal 2 - Start the frontend:**
+**Terminal 2 — Start the frontend:**
 ```bash
 cd client
 npm start
@@ -409,11 +409,11 @@ npm start
 
 ---
 
-## 📡 API Documentation
+## API Documentation
 
 ### Base URL: `http://localhost:5000/api`
 
-#### 🔐 Authentication
+#### Authentication
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
@@ -422,7 +422,7 @@ npm start
 | GET | `/auth/profile` | Get current user profile | Yes |
 | PUT | `/auth/profile` | Update user profile | Yes |
 
-#### 🎯 Interview Sessions
+#### Interview Sessions
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
@@ -432,7 +432,7 @@ npm start
 | GET | `/interview/history` | Get all past sessions | Yes |
 | POST | `/interview/schedule` | Schedule a mock interview | Yes |
 
-#### 📝 Question Bank
+#### Question Bank
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
@@ -441,7 +441,7 @@ npm start
 | GET | `/questions/topics` | List all available topics | Yes |
 | POST | `/questions/generate` | AI-generate custom questions | Yes |
 
-#### 📄 Resume Analysis
+#### Resume Analysis
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
@@ -449,7 +449,7 @@ npm start
 | GET | `/resume/analysis` | Get latest resume analysis | Yes |
 | GET | `/resume/history` | Get all resume analyses | Yes |
 
-#### 📊 Progress and Analytics
+#### Progress and Analytics
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
@@ -459,9 +459,9 @@ npm start
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! To get started:
+Contributions are welcome. To get started:
 
 1. **Fork** the repository
 2. **Create** a feature branch:
@@ -480,16 +480,16 @@ Contributions are welcome! To get started:
 
 ---
 
-## 📜 License
+## License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
 
-### ⭐ Star this repository if it helped you!
+**Star this repository if it helped you.**
 
-Made with ❤️ to help every developer ace their dream interview.
+Made with dedication to help every developer ace their dream interview.
 
 </div>
